@@ -5,11 +5,11 @@
   ...
 }: let
   vmHome = "/var/lib/forgejo-runner-vm";
-  guest = import "${pkgs.path}/nixos/lib/eval-config.nix" {
+  guest = import (pkgs.path + "/nixos/lib/eval-config.nix") {
     inherit pkgs;
     system = pkgs.stdenv.hostPlatform.system;
     modules = [
-      "${pkgs.path}/nixos/modules/virtualisation/qemu-vm.nix"
+      (pkgs.path + "/nixos/modules/virtualisation/qemu-vm.nix")
       ./forgejo-runner-guest.nix
       {
         time.timeZone = config.time.timeZone;
