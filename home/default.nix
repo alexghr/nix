@@ -15,8 +15,6 @@ in {
 
   home.packages = with pkgs; [
     agenix
-    agents.codex
-    agents.pi
     yubikey-manager
     nr
     git
@@ -33,6 +31,11 @@ in {
     neovim
     imagemagick
     glow
+
+    agents.pi
+    agents.codex
+    agents.claude
+    agents.antigravity
   ];
 
   home.sessionVariables = {

@@ -12,7 +12,8 @@
           inherit (prev) config;
         };
         neovim-nightly = inputs.neovim-nightly.packages.${prev.stdenv.hostPlatform.system}.default;
-        agents = inputs.agents.packages.${prev.stdenv.hostPlatform.system};
+        # re-import with "unfree" settings
+        agents = prev.callPackage "${inputs.agents}/default.nix" {};
         agenix = inputs.agenix.packages.${prev.stdenv.hostPlatform.system}.default;
       })
     ];
