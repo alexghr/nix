@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "forgejo-mcp";
-  version = "3.6.0";
+  version = "3.7.1";
 
   src = fetchFromGitHub {
     owner = "goern";
     repo = "forgejo-mcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-E2OlsNr9SLLPPg2ZRQW5j6YXm82EW8mlELQSqym7jAA=";
+    hash = "sha256-DsISCLnDmsyos5/9fny8caCTLJarg56/4wjFc6K3Xuc=";
   };
 
-  vendorHash = "sha256-343U6Gl6GMee7uWDXP/4b0xlKi22b31VUNAhLgwG/Z4=";
+  vendorHash = "sha256-SDIR84nFkyBEBoGej0uuezhU1qXLQcxzYwWj3HA9omE=";
 
   ldflags = ["-s" "-X main.Version=${finalAttrs.version}"];
 
