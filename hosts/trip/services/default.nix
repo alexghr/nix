@@ -13,5 +13,6 @@
     ./website.nix
     ./go-vanity.nix
     ./forgejo.nix
+    ./ntfy.nix
   ];
 }
