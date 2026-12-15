@@ -1,4 +1,8 @@
-{config, pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   # let caddy reuse certificates from tailscale
   services.tailscale.permitCertUid = builtins.toString config.users.users.caddy.uid;
   networking.firewall.allowedTCPPorts = [80 443];
@@ -14,8 +18,11 @@
   services.caddy = {
     enable = true;
     package = pkgs.caddy.withPlugins {
-      plugins = ["github.com/caddy-dns/cloudflare@v0.2.4"];
-      hash = "sha256-tubXIDCJnO2mvdnPlZclwDhNGaeeYLSt7lnni3+pXDo=";
+      plugins = [
+        "github.com/caddy-dns/cloudflare@v0.2.4"
+        "github.com/mholt/caddy-ratelimit@v0.1.1-0.20260612195517-5625512f24f6"
+      ];
+      hash = "sha256-7d7oUxabEfLQJBeuGgzJJZOuPSn+cahNiaBlnXlJwsE=";
     };
     email = "{env.ADMIN_EMAIL}";
 

@@ -5,6 +5,7 @@
 }: let
   domain = "ntfy.alexghr.me";
   listenAddress = "127.0.0.1:2586";
+  tunnelPort = 8781;
   mcpHost = "127.0.0.1";
   mcpPort = "8780";
   mcpPath = "/ntfy-mcp/mcp";
@@ -12,14 +13,22 @@
   issuer = "trip";
   audience = "ntfy-mcp";
 
-  proxy = clientIp: ''
+  proxy = zoneName: ''
     # ntfy clients can send credentials in the query string.
     log_skip
     header >Cache-Control "private, no-store"
 
     handle ${mcpPath} {
+      rate_limit {
+        zone ${zoneName} {
+          key {client_ip}
+          events 30
+          window 1m
+          ipv6_prefix 64
+        }
+      }
       reverse_proxy ${mcpHost}:${mcpPort} {
-        header_up X-Forwarded-For ${clientIp}
+        header_up X-Forwarded-For {client_ip}
       }
     }
     handle /ntfy-mcp/* {
@@ -27,7 +36,7 @@
     }
     handle {
       reverse_proxy ${listenAddress} {
-        header_up X-Forwarded-For ${clientIp}
+        header_up X-Forwarded-For {client_ip}
       }
     }
   '';
@@ -48,20 +57,29 @@ in {
     };
   };
 
-  services.caddy.virtualHosts = {
-    ${domain}.extraConfig =
-      ''
-        tls {
-          dns cloudflare {env.CF_DNS_API_TOKEN}
-          resolvers 1.1.1.1 1.0.0.1
-        }
-      ''
-      + proxy "{remote_host}";
+  services.caddy = {
+    # Only the local cloudflared ingress on 127.0.0.1:8781 may supply Cloudflare's visitor IP.
+    globalConfig = ''
+      servers 127.0.0.1:${toString tunnelPort} {
+        trusted_proxies static 127.0.0.1/32
+        client_ip_headers CF-Connecting-IP
+      }
+    '';
 
-    # Only the local cloudflared ingress may supply Cloudflare's visitor IP.
-    "http://${domain}:8781" = {
-      listenAddresses = ["127.0.0.1"];
-      extraConfig = proxy "{header.CF-Connecting-IP}";
+    virtualHosts = {
+      ${domain}.extraConfig =
+        ''
+          tls {
+            dns cloudflare {env.CF_DNS_API_TOKEN}
+            resolvers 1.1.1.1 1.0.0.1
+          }
+        ''
+        + proxy "ntfy_mcp_direct";
+
+      "http://${domain}:${toString tunnelPort}" = {
+        listenAddresses = ["127.0.0.1"];
+        extraConfig = proxy "ntfy_mcp_cloudflare";
+      };
     };
   };
 
