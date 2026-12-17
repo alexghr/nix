@@ -22,7 +22,7 @@
       rate_limit {
         zone ${zoneName} {
           key {client_ip}
-          events 30
+          events 60
           window 1m
           ipv6_prefix 64
         }
