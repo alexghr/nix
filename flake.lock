@@ -99,6 +99,27 @@
         "type": "github"
       }
     },
+    "gsc-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797695647,
+        "narHash": "sha256-NY2cBGY/dbwy+pUVpnUDuYDqh+fK9Zu3WrFIdZTVvMc=",
+        "owner": "alexghr",
+        "repo": "gsc-mcp",
+        "rev": "53b5ab7874af2d17610f6741807f72e691c6b2bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexghr",
+        "ref": "main",
+        "repo": "gsc-mcp",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -232,6 +253,7 @@
         "agents": "agents",
         "disko": "disko",
         "flake-parts": "flake-parts",
+        "gsc-mcp": "gsc-mcp",
         "home-manager": "home-manager",
         "neovim-nightly": "neovim-nightly",
         "nix-darwin": "nix-darwin",

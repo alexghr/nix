@@ -14,6 +14,7 @@
     ./go-vanity.nix
     ./forgejo.nix
     ./ntfy.nix
+    ./gsc-mcp.nix
     ./research-pages.nix
   ];
 }

@@ -42,6 +42,11 @@
       url = "github:alexghr/alexghr.me?ref=main";
       flake = false;
     };
+
+    gsc-mcp = {
+      url = "github:alexghr/gsc-mcp?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {flake-parts, ...}:
@@ -58,6 +63,7 @@
         nixosModules.agenix = inputs.agenix.nixosModules.default;
         nixosModules.disko = inputs.disko.nixosModules.default;
         nixosModules.alexghr-me = import "${inputs.website}/nix/module.nix";
+        nixosModules.gsc-mcp = inputs.gsc-mcp.nixosModules.default;
         darwinModules.agenix = inputs.agenix.darwinModules.default;
       };
     };
