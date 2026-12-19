@@ -11,6 +11,7 @@ in {
       ingress."www.alexghr.me" = "http://${config.services.alexghr-me.listenAddress}";
       ingress.${config.services.goVanity.domain} = "http://127.0.0.1:${toString config.services.goVanity.port}";
       ingress."ntfy.alexghr.me" = "http://127.0.0.1:8781";
+      ingress."cache.alexghr.me" = "http://127.0.0.1:8081";
       default = "http_status:404";
     };
   };

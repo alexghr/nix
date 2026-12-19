@@ -72,6 +72,7 @@ in {
       wget
       unstable.devenv
       cachix
+      attic-client
     ];
     serviceConfig = {
       User = "forgejo-runner";

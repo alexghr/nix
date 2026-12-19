@@ -15,6 +15,7 @@
     ./forgejo.nix
     ./ntfy.nix
     ./gsc-mcp.nix
+    ./attic.nix
     ./research-pages.nix
   ];
 }

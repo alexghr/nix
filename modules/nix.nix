@@ -3,6 +3,12 @@
   lib,
   ...
 }: let
+  # Populated after creating the `main` Attic cache (`attic cache info main`).
+  # Setting `atticPublicKey` enables `https://cache.alexghr.me/main` for pulls
+  # across all hosts (trip, palpatine, palpatine's forgejo-ci VM, and mackey).
+  atticCacheUrl = "https://cache.alexghr.me/main";
+  atticPublicKey = null; # e.g. "main:<base64-public-key>"
+
   module = {pkgs, ...}: {
     nixpkgs.config.allowUnfree = lib.mkDefault true;
     nixpkgs.overlays = [
@@ -21,11 +27,18 @@
       package = lib.mkDefault pkgs.nixVersions.stable;
       settings = {
         experimental-features = ["nix-command" "flakes"];
-        extra-substituters = ["https://devenv.cachix.org" "https://alexghr.cachix.org"];
-        extra-trusted-public-keys = [
-          "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-          "alexghr.cachix.org-1:F8zCrUqEm3m4ThJWsMe+d2RTXGmGNKpM1anvMTQdBP4="
-        ];
+        extra-substituters =
+          [
+            "https://devenv.cachix.org"
+            "https://alexghr.cachix.org"
+          ]
+          ++ lib.optional (atticPublicKey != null) atticCacheUrl;
+        extra-trusted-public-keys =
+          [
+            "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
+            "alexghr.cachix.org-1:F8zCrUqEm3m4ThJWsMe+d2RTXGmGNKpM1anvMTQdBP4="
+          ]
+          ++ lib.optional (atticPublicKey != null) atticPublicKey;
       };
       registry = {
         nixpkgs.flake = inputs.nixpkgs;

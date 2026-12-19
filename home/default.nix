@@ -15,6 +15,7 @@ in {
 
   home.packages = with pkgs; [
     agenix
+    attic-client
     yubikey-manager
     nr
     git
