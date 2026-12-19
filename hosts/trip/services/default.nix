@@ -17,5 +17,6 @@
     ./gsc-mcp.nix
     ./attic.nix
     ./research-pages.nix
+    ./restic.nix
   ];
 }
