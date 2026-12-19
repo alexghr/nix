@@ -47,7 +47,10 @@ in {
       ports.http = "0.0.0.0:${toString apiPort}";
       prometheus.enable = true;
       customDNS = {
-        filterUnmappedTypes = false;
+        # Suppress upstream fallback for unmapped record types (e.g. AAAA/HTTPS)
+        # on custom-mapped names so dual-stack LAN clients stay on 192.168.1.48
+        # instead of following Cloudflare's public IPv6 records for cache.alexghr.me.
+        filterUnmappedTypes = true;
         rewrite = {
           "home" = "localdomain";
         };
