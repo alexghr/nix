@@ -1,0 +1,19 @@
+name: Check configuration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: nix
+    steps:
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          github-server-url: ${{ forgejo.server_url }}
+          persist-credentials: false
+      - name: Check
+        run: nix flake check --all-systems --no-build
