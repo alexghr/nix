@@ -28,6 +28,7 @@
     programs.ssh.extraConfig = lib.mkForce "";
     services.tailscale.enable = lib.mkForce false;
     services.tailscale.authKeyFile = lib.mkForce null;
+    services.restic.backups = lib.mkForce {};
     systemd.services.forgejo-runner.enable = lib.mkForce false;
     systemd.services.forgejo-runner-vm.enable = lib.mkForce false;
 

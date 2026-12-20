@@ -21,6 +21,7 @@
     ./ag
     ./vm.nix
     ./forgejo-runner.nix
+    ./restic.nix
   ];
 
   system.stateVersion = "24.05";

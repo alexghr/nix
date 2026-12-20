@@ -4,4 +4,6 @@ let
 in {
   "tailscale.age".publicKeys = alexghrKeys ++ [hostKey];
   "forgejo-runner.age".publicKeys = alexghrKeys ++ [hostKey];
+  "restic-password.age".publicKeys = alexghrKeys ++ [hostKey];
+  "restic-rclone.age".publicKeys = alexghrKeys ++ [hostKey];
 }
