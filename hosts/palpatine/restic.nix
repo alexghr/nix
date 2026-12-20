@@ -83,17 +83,13 @@ in {
       "${homeDir}/.local/state/pact/store.sqlite-shm"
       "${homeDir}/.local/state/pact/store.sqlite-journal"
 
-      # Games, Wine, and non-save game runtime data.
+      # Games & Wine.
       "${homeDir}/.local/share/Steam"
       "${homeDir}/.steam"
       "${homeDir}/Games"
       "${homeDir}/.local/share/lutris"
       "${homeDir}/.paradoxlauncher"
       "${homeDir}/.wine"
-      "${homeDir}/.local/share/Paradox Interactive/Victoria 3/shadercache"
-      "${homeDir}/.local/share/Paradox Interactive/Victoria 3/logs"
-      "${homeDir}/.local/share/Paradox Interactive/Victoria 3/crashes"
-      "${homeDir}/.local/share/Paradox Interactive/Victoria 3/dumps"
 
       # Caches & Trash.
       "${homeDir}/.cache"
@@ -101,8 +97,7 @@ in {
       "${homeDir}/.nv"
       "${homeDir}/.compose-cache"
 
-      # Workspaces & reproducible toolchains.
-      "${homeDir}/.local/state/pact/workspaces"
+      # Reproducible toolchains.
       "${homeDir}/.npm"
       "${homeDir}/.rustup"
       "${homeDir}/.yarn"
@@ -132,16 +127,6 @@ in {
       "${homeDir}/.codex/logs_*.sqlite*"
       "${homeDir}/.gemini/tmp"
       "${homeDir}/.claude/cache"
-
-      # Large reproducible disk images and installers in Downloads.
-      "${homeDir}/Downloads/*.iso"
-      "${homeDir}/Downloads/*.img"
-      "${homeDir}/Downloads/*.img.xz"
-      "${homeDir}/Downloads/*.img.gz"
-      "${homeDir}/Downloads/*.qcow2"
-      "${homeDir}/Downloads/*.qcow2.xz"
-      "${homeDir}/Downloads/*.AppImage"
-      "${homeDir}/Downloads/ER-e50*.tar"
 
       # Code build artifacts & dependency trees (avoid `build*` so build.zig/build.rs/build.sh stay included).
       "${homeDir}/code/**/node_modules"
