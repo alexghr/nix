@@ -3,11 +3,8 @@
   lib,
   ...
 }: let
-  # Populated after creating the `main` Attic cache (`attic cache info main`).
-  # Setting `atticPublicKey` enables `https://cache.alexghr.me/main` for pulls
-  # across all hosts (trip, palpatine, palpatine's forgejo-ci VM, and mackey).
   atticCacheUrl = "https://cache.alexghr.me/main";
-  atticPublicKey = null; # e.g. "main:<base64-public-key>"
+  atticPublicKey = "main:KLJ97WSIXKMD0rLXS8p7m3/8iiWAlWgZpGXYbcOdqc8=";
 
   module = {pkgs, ...}: {
     nixpkgs.config.allowUnfree = lib.mkDefault true;
