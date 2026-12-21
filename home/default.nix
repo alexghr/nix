@@ -32,6 +32,7 @@ in {
     neovim
     imagemagick
     glow
+    cloudflared
 
     agents.pi
     agents.codex
