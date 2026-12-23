@@ -26,6 +26,7 @@ in {
     "http://${apexDomain}:${toString apexRedirectPort}" = {
       listenAddresses = ["127.0.0.1"];
       extraConfig = ''
+        header Cache-Control "public, max-age=86400"
         redir ${canonicalUrl}{uri} 308
       '';
     };
