@@ -265,11 +265,11 @@
     "website": {
       "flake": false,
       "locked": {
-        "lastModified": 1797936425,
-        "narHash": "sha256-MCVPEF2VYbQD9xtmVtj4RfoRms9/Omoz9Mqa8WikPjM=",
+        "lastModified": 1798036817,
+        "narHash": "sha256-ieIKkfyxIOKDg8Sv5x62xmpEYBBpVyDEC/QkRkcgKmA=",
         "owner": "alexghr",
         "repo": "alexghr.me",
-        "rev": "a4d2b42c15af6d6d712bba7e6e29c8a96ea9acdc",
+        "rev": "6b602ba2c1cef72ff1d6955ac79d7dc51d5c1d36",
         "type": "github"
       },
       "original": {
