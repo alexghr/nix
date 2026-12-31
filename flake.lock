@@ -106,18 +106,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1798703826,
-        "narHash": "sha256-RN+u9InIpRolxPG6R7OSX+tjVZyLlohzAxH//nfP40E=",
-        "ref": "main",
-        "rev": "0b2cecb298335ff7531223c9327804eb94b2e663",
-        "revCount": 4,
-        "type": "git",
-        "url": "https://forge.alexghr.me/codex/github-traffic-mcp.git"
+        "lastModified": 1798704356,
+        "narHash": "sha256-96bquKOSESFAk590FNyNS2FtEeA3KERl+cVk3pJMvaA=",
+        "owner": "alexghr",
+        "repo": "github-traffic-mcp",
+        "rev": "ed640fe9e9a73c47a9667f3d1feb27a39f98e1f1",
+        "type": "github"
       },
       "original": {
+        "owner": "alexghr",
         "ref": "main",
-        "type": "git",
-        "url": "https://forge.alexghr.me/codex/github-traffic-mcp.git"
+        "repo": "github-traffic-mcp",
+        "type": "github"
       }
     },
     "gsc-mcp": {

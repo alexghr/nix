@@ -49,7 +49,7 @@
     };
 
     github-traffic-mcp = {
-      url = "git+https://forge.alexghr.me/codex/github-traffic-mcp.git?ref=main";
+      url = "github:alexghr/github-traffic-mcp?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
