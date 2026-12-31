@@ -6,12 +6,12 @@
   atticCacheUrl = "https://cache.alexghr.me/main";
   atticPublicKey = "main:KLJ97WSIXKMD0rLXS8p7m3/8iiWAlWgZpGXYbcOdqc8=";
 
-  # Populated after creating the `private` Attic cache (`attic cache create private`
-  # + `attic cache info private`) and encrypting `secrets/attic-netrc.age`.
-  # Enables authenticated pulls from `https://cache.alexghr.me/private` across
-  # trip, palpatine, and mackey (stripped from palpatine's forgejo-ci VM).
+  # Private Attic cache (`https://cache.alexghr.me/private`). Activates
+  # authenticated pulls across trip, palpatine, and mackey once
+  # `secrets/attic-netrc.age` is provisioned (stripped from palpatine's
+  # forgejo-ci VM and palpatine-vm).
   atticPrivateCacheUrl = "https://cache.alexghr.me/private";
-  atticPrivatePublicKey = null; # e.g. "private:<base64-public-key>"
+  atticPrivatePublicKey = "private:+j5oRCUbAlWYVBXqzGpRs1hNd0H9SrQK55oQ+Wtxp6g=";
   atticNetrcSecret = ../secrets/attic-netrc.age;
   hasAtticNetrc = builtins.pathExists atticNetrcSecret;
 
