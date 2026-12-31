@@ -11,6 +11,8 @@ in {
   "website_env.age".publicKeys = alexghrKeys ++ [hostKey];
   "gsc-mcp-credentials.age".publicKeys = alexghrKeys ++ [hostKey];
   "gsc-mcp-token.age".publicKeys = alexghrKeys ++ [hostKey];
+  "github-traffic-mcp-pat.age".publicKeys = alexghrKeys ++ [hostKey];
+  "github-traffic-mcp-token.age".publicKeys = alexghrKeys ++ [hostKey];
   "atticd.age".publicKeys = alexghrKeys ++ [hostKey];
   "restic-password.age".publicKeys = alexghrKeys ++ [hostKey];
   "restic-rclone.age".publicKeys = alexghrKeys ++ [hostKey];

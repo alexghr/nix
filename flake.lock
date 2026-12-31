@@ -99,6 +99,27 @@
         "type": "github"
       }
     },
+    "github-traffic-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798703826,
+        "narHash": "sha256-RN+u9InIpRolxPG6R7OSX+tjVZyLlohzAxH//nfP40E=",
+        "ref": "main",
+        "rev": "0b2cecb298335ff7531223c9327804eb94b2e663",
+        "revCount": 4,
+        "type": "git",
+        "url": "https://forge.alexghr.me/codex/github-traffic-mcp.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://forge.alexghr.me/codex/github-traffic-mcp.git"
+      }
+    },
     "gsc-mcp": {
       "inputs": {
         "nixpkgs": [
@@ -253,6 +274,7 @@
         "agents": "agents",
         "disko": "disko",
         "flake-parts": "flake-parts",
+        "github-traffic-mcp": "github-traffic-mcp",
         "gsc-mcp": "gsc-mcp",
         "home-manager": "home-manager",
         "neovim-nightly": "neovim-nightly",

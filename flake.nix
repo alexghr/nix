@@ -47,6 +47,11 @@
       url = "github:alexghr/gsc-mcp?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    github-traffic-mcp = {
+      url = "git+https://forge.alexghr.me/codex/github-traffic-mcp.git?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {flake-parts, ...}:
@@ -64,6 +69,7 @@
         nixosModules.disko = inputs.disko.nixosModules.default;
         nixosModules.alexghr-me = import "${inputs.website}/nix/module.nix";
         nixosModules.gsc-mcp = inputs.gsc-mcp.nixosModules.default;
+        nixosModules.github-traffic-mcp = inputs.github-traffic-mcp.nixosModules.github-traffic-mcp;
         darwinModules.agenix = inputs.agenix.darwinModules.default;
       };
     };

@@ -70,8 +70,9 @@ in {
     #   recreate `main` and `private` caches and update atticPublicKey /
     #   atticPrivatePublicKey in modules/nix.nix on DR)
     # - /var/lib/research-pages (derived from Forgejo's codex/research.git)
-    # - gsc-mcp, ntfy-mcp, forgejo-mcp, blocky, caddy, cloudflared, go-vanity,
-    #   homepage-dashboard (stateless or config/secrets tracked in git)
+    # - gsc-mcp, github-traffic-mcp, ntfy-mcp, forgejo-mcp, blocky, caddy,
+    #   cloudflared, go-vanity, homepage-dashboard (stateless or config/secrets
+    #   tracked in git)
     # - prometheus2, loki, tempo, otel (ephemeral observability telemetry)
     # - /var/lib/libvirt/images/homeassistant/haos.qcow2 (live multi-GB VM disk)
     paths = [

@@ -15,6 +15,7 @@
     ./forgejo.nix
     ./ntfy.nix
     ./gsc-mcp.nix
+    ./github-traffic-mcp.nix
     ./attic.nix
     ./research-pages.nix
     ./restic.nix
