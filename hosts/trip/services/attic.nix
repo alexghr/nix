@@ -12,10 +12,11 @@
   envFile = config.age.secrets.atticd.path or "/run/agenix/atticd";
 
   proxy = ''
-    # Prevent proxies/CDNs from caching authenticated API responses while
-    # keeping public binary cache reads (/*.narinfo, /nar/*) cacheable.
-    @api path /_api/* /*/attic-cache-info
-    header @api >Cache-Control "private, no-store"
+    # Prevent proxies/CDNs from caching authenticated API responses or private
+    # cache reads while keeping public binary cache reads (e.g. /main/*.narinfo,
+    # /main/nar/*) cacheable.
+    @no_cache path /_api/* /*/attic-cache-info /private /private/*
+    header @no_cache >Cache-Control "private, no-store"
 
     reverse_proxy ${listenAddress} {
       header_up X-Forwarded-For {client_ip}

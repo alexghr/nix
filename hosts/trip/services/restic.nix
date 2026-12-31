@@ -67,7 +67,8 @@ in {
     # Intentionally excluded from backups:
     # - /var/lib/atticd (reproducible Nix binary cache; storage/ is multi-GB
     #   rebuildable data and server.db is coupled to storage/ chunk refs —
-    #   recreate `main` cache and update atticPublicKey in modules/nix.nix on DR)
+    #   recreate `main` and `private` caches and update atticPublicKey /
+    #   atticPrivatePublicKey in modules/nix.nix on DR)
     # - /var/lib/research-pages (derived from Forgejo's codex/research.git)
     # - gsc-mcp, ntfy-mcp, forgejo-mcp, blocky, caddy, cloudflared, go-vanity,
     #   homepage-dashboard (stateless or config/secrets tracked in git)

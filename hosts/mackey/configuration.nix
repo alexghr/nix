@@ -3,7 +3,12 @@
   darwinModules,
   ...
 }: {
-  imports = [darwinModules.nix darwinModules.system-tools darwinModules.home-manager];
+  imports = [
+    darwinModules.nix
+    darwinModules.agenix
+    darwinModules.system-tools
+    darwinModules.home-manager
+  ];
 
   networking.hostName = "mackey";
   system.primaryUser = "ag";

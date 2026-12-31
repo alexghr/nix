@@ -14,8 +14,16 @@
       {
         time.timeZone = config.time.timeZone;
         nix.settings =
-          config.nix.settings
+          (builtins.removeAttrs config.nix.settings ["netrc-file"])
           // {
+            extra-substituters =
+              builtins.filter
+              (url: url != "https://cache.alexghr.me/private" && !(lib.hasPrefix "https://cache.alexghr.me/private/" url))
+              (config.nix.settings.extra-substituters or []);
+            extra-trusted-public-keys =
+              builtins.filter
+              (key: !(lib.hasPrefix "private:" key))
+              (config.nix.settings.extra-trusted-public-keys or []);
             max-jobs = 1;
             cores = 4;
           };
